@@ -51,7 +51,7 @@
             let out = document.getElementById('searchOutput');
             
             // Вот тут уязвимость: innerHTML выводит всё, что ты ввел, включая скрипты
-            out.innerHTML = "Результаты поиска для: " + query;
+            out.innerText = "Результаты поиска для: " + query;
         }
     </script>
 </body>
