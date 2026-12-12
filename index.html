@@ -2,31 +2,57 @@
 <html>
 <head>
     <meta charset="UTF-8">
-    <title>Мой Сайт</title>
+    <title>Deskut - Песочница</title>
     <style>
-        body {
-            background-color: black;
-            color: white;
-            font-family: Arial;
-            text-align: center;
-            padding-top: 50px;
-        }
+        body { background-color: #1a1a1a; color: white; font-family: Arial; text-align: center; padding: 50px; }
         h1 { color: lime; }
-        .btn {
-            background-color: lime;
-            color: black;
-            padding: 10px 20px;
-            border: none;
-            border-radius: 5px;
-            font-size: 16px;
-            cursor: pointer;
-            margin-top: 20px;
-        }
+        .box { border: 1px solid lime; padding: 20px; margin: 20px auto; max-width: 400px; }
+        input { padding: 10px; width: 80%; margin: 10px; }
+        button { padding: 10px 20px; background: lime; border: none; cursor: pointer; font-weight: bold; }
+        #output { color: yellow; margin-top: 20px; }
     </style>
 </head>
 <body>
-    <h1>Deskut</h1>
-    <p>Это мой первый сайт. Я его сделал сам.</p>
-    <button class="btn" onclick="alert('Кнопка работает!')">Нажми меня</button>
+    <h1>Deskut: Полигон для атак</h1>
+    
+    <div class="box">
+        <h2>Логин (Уязвимость)</h2>
+        <input type="text" id="user" placeholder="Логин">
+        <input type="password" id="pass" placeholder="Пароль">
+        <button onclick="login()">Войти</button>
+        <div id="output"></div>
+    </div>
+
+    <div class="box">
+        <h2>Поиск (XSS)</h2>
+        <input type="text" id="search" placeholder="Введи запрос...">
+        <button onclick="searchFunc()">Искать</button>
+        <div id="searchOutput"></div>
+    </div>
+
+    <script>
+        // УЯЗВИМАЯ ФУНКЦИЯ 1: Обход логина (Сравнение в открытом виде)
+        function login() {
+            let user = document.getElementById('user').value;
+            let pass = document.getElementById('pass').value;
+            let out = document.getElementById('output');
+
+            // Вот тут уязвимость: секретный пароль прописан прямо в коде
+            if (user === "admin" && pass === "supersecret") {
+                out.innerHTML = "Доступ разрешен! Флаг: FLAG{JS_LOGIN_BYPASS}";
+            } else {
+                out.innerHTML = "Неверный логин или пароль.";
+            }
+        }
+
+        // УЯЗВИМАЯ ФУНКЦИЯ 2: XSS (Вывод без фильтрации)
+        function searchFunc() {
+            let query = document.getElementById('search').value;
+            let out = document.getElementById('searchOutput');
+            
+            // Вот тут уязвимость: innerHTML выводит всё, что ты ввел, включая скрипты
+            out.innerHTML = "Результаты поиска для: " + query;
+        }
+    </script>
 </body>
 </html>
